@@ -1,6 +1,29 @@
-<form action="/subscribe" method="post">
- <input name="email"><button>Subscribe</button>
-</form>
-{% for article in articles %}
-<h2>{{ article.title }}</h2><p>{{ article.content }}</p>
-{% endfor %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Newsletter de l'institut</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>Newsletter de l'institut</h1>
+    <a href="/publish">Publier un article</a>
+  </header>
+  <main>
+    <form action="/subscribe" method="post">
+      <input type="email" name="email" placeholder="Votre email" required>
+      <button>S'abonner</button>
+    </form>
+    {% for article in articles %}
+    <article>
+      <h2>{{ article.title }}</h2>
+      <small>{{ article.created_at.strftime("%d/%m/%Y") }}</small>
+      <p>{{ article.content }}</p>
+    </article>
+    {% else %}
+    <p>Aucun article pour le moment.</p>
+    {% endfor %}
+  </main>
+</body>
+</html>
