@@ -29,7 +29,7 @@ newsletter/
 
 ## Démarrer le projet
 
-Depuis le dossier `newsletter/`, construire l'image et démarrer les conteneurs en arrière-plan :
+Depuis la racine du dépôt, construire l'image et démarrer les conteneurs en arrière-plan :
 
 ```bash
 docker compose up -d --build
